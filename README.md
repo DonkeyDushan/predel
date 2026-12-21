@@ -1,5 +1,7 @@
 # Předěl
 
+**[Vyzkoušet](https://donkeydushan.github.io/predel/)**
+
 Kde pro tebe jedna barva končí a druhá začíná? Vybereš dvojici barev, u 12 vzorků řekneš,
 která z nich to je, a stránka ti ukáže, na kterém odstínu máš hranici.
 
@@ -26,6 +28,7 @@ npm run dev
 ```
 
 `npm test` spustí testy, `npm run build` sestaví web do `dist/`.
+Push do `main` web otestuje a nasadí na GitHub Pages.
 
 ## Jak se hranice počítá
 
