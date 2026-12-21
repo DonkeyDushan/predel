@@ -188,8 +188,30 @@ main {
   padding-inline: 7%;
 }
 
-.result .answers {
+.copy-image {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 28rem);
   margin-top: 1rem;
+}
+
+/* Reserved line, so the buttons below do not jump. */
+.copy-image .note {
+  min-height: 1.5em;
+}
+
+.primary-button {
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--surround);
+  background: var(--text);
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.primary-button:hover {
+  background: #fff;
 }
 
 .hue-arc {
@@ -197,17 +219,16 @@ main {
   width: 100%;
 }
 
-.arc-deviation,
-.arc-needle,
-.arc-needle-outline {
+.hue-arc path {
   fill: none;
-  stroke: var(--text);
-  stroke-width: 4;
 }
 
-.arc-needle-outline {
+.arc-line {
+  stroke: var(--text);
+}
+
+.arc-line-outline {
   stroke: var(--surround);
-  stroke-width: 10;
 }
 
 @media (max-width: 44rem) {

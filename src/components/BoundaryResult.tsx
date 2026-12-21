@@ -1,13 +1,9 @@
 import type { BoundaryEstimate } from '../boundaryEstimator'
 import type { ColorPair } from '../colorPairs'
-import { hueAt } from '../hueColor'
+import { describeBoundary } from '../describeBoundary'
 import { t } from '../i18n/t'
+import { CopyImageButton } from './CopyImageButton'
 import { HueArc } from './HueArc'
-
-const FULL_CIRCLE_DEGREES = 360
-
-/** Share of the range; a steady run of answers lands clearly below it. */
-const CERTAIN_DEVIATION_LIMIT = 0.06
 
 interface BoundaryResultProps {
   pair: ColorPair
@@ -16,21 +12,10 @@ interface BoundaryResultProps {
   onLeave: () => void
 }
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
 const focusOnMount = (element: HTMLElement | null) => element?.focus()
 
 export const BoundaryResult = ({ pair, estimate, onRetry, onLeave }: BoundaryResultProps) => {
-  const firstName = t(`color.${pair.first}`)
-  const secondName = t(`color.${pair.second}`)
-  const boundaryHue = Math.round(hueAt(pair, estimate.position)) % FULL_CIRCLE_DEGREES
-  const deviationDegrees = Math.max(
-    1,
-    Math.round(estimate.deviation * (pair.secondHue - pair.firstHue)),
-  )
-  const firstShare = Math.round(estimate.position * 100)
-  const certaintyKey =
-    estimate.deviation < CERTAIN_DEVIATION_LIMIT ? 'result.certain' : 'result.uncertain'
+  const { firstName, secondName, heading, share, certainty } = describeBoundary(pair, estimate)
 
   return (
     <main className="result">
@@ -42,17 +27,11 @@ export const BoundaryResult = ({ pair, estimate, onRetry, onLeave }: BoundaryRes
         </figcaption>
       </figure>
       <h1 tabIndex={-1} ref={focusOnMount}>
-        {t('result.heading', { hue: boundaryHue })}
+        {heading}
       </h1>
-      <p>
-        {t('result.share', {
-          first: capitalize(firstName),
-          second: secondName,
-          firstShare,
-          secondShare: 100 - firstShare,
-        })}
-      </p>
-      <p className="note">{t(certaintyKey, { deviation: deviationDegrees })}</p>
+      <p>{share}</p>
+      <p className="note">{certainty}</p>
+      <CopyImageButton pair={pair} estimate={estimate} />
       <div className="answers">
         <button type="button" onClick={onRetry}>
           {t('result.retry')}

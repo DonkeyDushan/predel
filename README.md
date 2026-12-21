@@ -3,6 +3,9 @@
 Kde pro tebe jedna barva končí a druhá začíná? Vybereš dvojici barev, u 12 vzorků řekneš,
 která z nich to je, a stránka ti ukáže, na kterém odstínu máš hranici.
 
+Výsledek jde jedním tlačítkem zkopírovat do schránky jako obrázek. Když to prohlížeč
+nepovolí, obrázek se stáhne.
+
 Inspirováno principem testu [ismy.blue](https://ismy.blue/). Kód, texty i vzhled jsou vlastní.
 
 ## Dvojice
