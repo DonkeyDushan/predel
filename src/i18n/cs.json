@@ -1,0 +1,23 @@
+{
+  "appName": "Předěl",
+  "home.question": "Kde pro tebe jedna barva končí a druhá začíná?",
+  "home.instructions": "Vyber dvojici. U dvanácti vzorků pak řekneš, ke které z obou barev mají blíž.",
+  "home.note": "Vypni noční režim displeje, posouvá odstíny.",
+  "trial.question": "Která je to barva?",
+  "trial.progress": "Vzorek {current} z {total}",
+  "trial.keyboard": "Jde to i šipkami ← →",
+  "result.heading": "Tvůj předěl je na odstínu {hue}°",
+  "result.share": "{first} ti zabírá {firstShare} % přechodu, {second} {secondShare} %.",
+  "result.certain": "Odpovědi byly konzistentní, odchylka je zhruba ±{deviation}°.",
+  "result.uncertain": "Kolem předělu tvoje odpovědi kolísaly, odchylka je zhruba ±{deviation}°.",
+  "result.retry": "Zkusit znovu",
+  "result.arcLabel": "Přechod {first} – {second} s vyznačeným předělem",
+  "action.otherPair": "Jiná dvojice",
+  "color.red": "červená",
+  "color.orange": "oranžová",
+  "color.yellow": "žlutá",
+  "color.green": "zelená",
+  "color.blue": "modrá",
+  "color.purple": "fialová",
+  "color.pink": "růžová"
+}

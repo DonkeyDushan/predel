@@ -1,0 +1,249 @@
+/* Strictly neutral greys: a tinted surround would shift how samples look. */
+:root {
+  --surround: #2a2a2a;
+  --raised: #3b3b3b;
+  --raised-hover: #4a4a4a;
+  --text: #f2f2f2;
+  --text-quiet: #b8b8b8;
+
+  color-scheme: dark;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surround);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1:focus {
+  outline: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+main {
+  min-height: 100dvh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.note {
+  font-size: 0.9375rem;
+  color: var(--text-quiet);
+}
+
+.picker {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+}
+
+.picker-intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.wordmark {
+  font-weight: 700;
+}
+
+.pair-list {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  min-height: 18rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pair-button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.pair-strip {
+  flex: 1;
+  background: linear-gradient(to bottom, var(--pair-stops));
+  border-radius: 0.5rem;
+  transition: transform 160ms ease-out;
+}
+
+.pair-button:hover .pair-strip {
+  transform: translateY(-0.5rem);
+}
+
+.pair-names {
+  display: grid;
+  line-height: 1.3;
+}
+
+.trial {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.trial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-button {
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  background: none;
+  border: 0;
+}
+
+.sample {
+  align-self: center;
+  width: min(78vw, 52dvh);
+  aspect-ratio: 1;
+  background: var(--raised);
+  border-radius: 50%;
+}
+
+.trial-controls {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: 100%;
+}
+
+.trial-controls h1 {
+  font-size: 1.375rem;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: min(100%, 28rem);
+}
+
+.answers button {
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  background: var(--raised);
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.answers button:hover {
+  background: var(--raised-hover);
+}
+
+.result {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.result figure {
+  width: min(100%, 38rem);
+  margin-bottom: 1rem;
+}
+
+.result figcaption {
+  display: flex;
+  justify-content: space-between;
+  /* Lines the names up with the ring's ends. */
+  padding-inline: 7%;
+}
+
+.result .answers {
+  margin-top: 1rem;
+}
+
+.hue-arc {
+  display: block;
+  width: 100%;
+}
+
+.arc-deviation,
+.arc-needle,
+.arc-needle-outline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.arc-needle-outline {
+  stroke: var(--surround);
+  stroke-width: 10;
+}
+
+@media (max-width: 44rem) {
+  .pair-list {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .pair-button {
+    gap: 0.375rem;
+  }
+
+  .pair-strip {
+    flex: none;
+    height: 2.75rem;
+    background: linear-gradient(to right, var(--pair-stops));
+  }
+
+  .pair-names {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .pair-button:hover .pair-strip {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .keyboard-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pair-strip {
+    transition: none;
+  }
+}
